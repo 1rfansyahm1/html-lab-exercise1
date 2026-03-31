@@ -48,35 +48,40 @@
 				
 			</select><br><br>
 
-			<label for="message">Message :</label>
-			<input type="text" id="message" name="message" placeholder="Enter your message here..." required maxlength="500"><br><br>
+			<label for="message">Message:</label>
+			<textarea id="message" name="message" placeholder="Enter your message here..." required maxlength="500"></textarea>
 
-			<p><strong>Interests (Select at least 3):</strong></p>
-	    
-		    <input type="checkbox" id="interest_web" name="interests" value="web_design">
-		    <label for="interest_web">Web Design</label><br>
+			<div class="form-group">
+				<p><strong>Interests (Select at least 3):</strong></p>
 		    
-		    <input type="checkbox" id="interest_data" name="interests" value="data_science">
-		    <label for="interest_data">Data Science</label><br>
+			    <input type="checkbox" id="interest_web" name="interests" value="web_design">
+			    <label for="interest_web">Web Design</label><br>
+			    
+			    <input type="checkbox" id="interest_data" name="interests" value="data_science">
+			    <label for="interest_data">Data Science</label><br>
 
-		    <input type="checkbox" id="interest_cyber" name="interests" value="cybersecurity">
-		    <label for="interest_cyber">Cybersecurity</label><br>
-		    
-		    <input type="checkbox" id="interest_ai" name="interests" value="ai">
-		    <label for="interest_ai">Artificial Intelligence</label><br>
+			    <input type="checkbox" id="interest_cyber" name="interests" value="cybersecurity">
+			    <label for="interest_cyber">Cybersecurity</label><br>
+			    
+			    <input type="checkbox" id="interest_ai" name="interests" value="ai">
+			    <label for="interest_ai">Artificial Intelligence</label><br>
+			</div>
 
-		    <p><strong>Occupation:</strong></p>
+		    <div class="form-group">
+			    <p><strong>Occupation:</strong></p>
 
-		    <input type="radio" id="student" name="occupation" value="student">
-		    <label for="student">Student</label><br>
+			    <input type="radio" id="student" name="occupation" value="student">
+			    <label for="student">Student</label><br>
 
-		    <input type="radio" id="lecturer" name="occupation" value="lecturer">
-		    <label for="lecturer">Lecturer</label><br>
-		    <input type="radio" id="bus_own" name="occupation" value="bus_own">
-		    <label for="bus_own">Business Owner</label><br>
+			    <input type="radio" id="lecturer" name="occupation" value="lecturer">
+			    <label for="lecturer">Lecturer</label><br>
 
-		    <input type="radio" id="other" name="occupation" value="other">
-		    <label for="other">Others</label><br><br>
+			    <input type="radio" id="bus_own" name="occupation" value="bus_own">
+			    <label for="bus_own">Business Owner</label><br>
+
+			    <input type="radio" id="other" name="occupation" value="other">
+			    <label for="other">Others</label><br><br>
+			</div>
 
 		    <button type="submit">Send Message</button>
 		</fieldset>
