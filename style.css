@@ -288,8 +288,41 @@ button[type="submit"]:active {
 
 /* Task 6: Pseudo-elements and nth-child Polish */
 
+/* Modern Table Styling for Task 6 */
+
+/* Task 6: Table Styling and Alternating Row Colors */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Essential: Merges double borders into one clean line */
+    margin: var(--space-md) 0;
+}
+
+th, td {
+    border: 1px solid var(--color-primary); /* Uses your primary color for borders */
+    padding: 1.2rem;
+    text-align: left;
+}
+
+thead th {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Requirement: Alternating row colours for the academic results table */
 tbody tr:nth-child(even) {
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: rgba(189, 132, 139, 0.15); /* Uses a light version of your --color-secondary */
+}
+
+/* Optional: Highlight the row when hovering for better readability */
+tbody tr:hover {
+    background-color: var(--color-accent);
+    transition: background-color 0.2s ease;
+}
+
+/* Styling for the Total row in the tfoot */
+tfoot tr {
+    font-weight: bold;
+    background-color: #f9f9f9;
 }
 
 section h2::before {
