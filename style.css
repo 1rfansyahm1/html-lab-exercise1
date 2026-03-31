@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+ --color-primary: #4C3729;
+ --color-secondary: #BD848B;
+ --color-secondary-2: #BD9A84;
+ --color-accent: #e8d5b7;
+ --color-text: #1a1a1a;
+ --color-muted: #666666;
+ --color-surface: #BD9A84;
+ --font-body: 'Lora', Georgia, serif;
+ --font-heading: 'Playfair Display', serif;
+ --space-sm: 0.5rem;
+ --space-md: 1.5rem;
+ --space-lg: 3rem;
+}
+
+html {
+	font-size: 62.5%;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: var(--font-body);
+	color: var(--color-text);
+	background-color: var(--color-surface);
+}
+
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+h1 { 
+    font-family: var(--font-heading); 
+    font-size: 3.2rem;
+    line-height: 1.2; 
+    color: var(--color-secondary); 
+    margin-bottom: var(--space-md);
+}
+
+h2 { font-size: 2.4rem; color: var(--color-secondary); }
+h3 { font-size: 2.0rem; }
+h4 { font-size: 1.8rem; }
+
+p, li, address { 
+    font-size: 1.6rem;
+    line-height: 1.6; 
+    margin-bottom: var(--space-md); 
+}
+
+small { font-size: 1.2rem; color: var(--color-muted); }
+
+blockquote {
+    font-style: italic;
+    border-left: 5px solid var(--color-accent);
+    padding: var(--space-md);
+    margin: var(--space-lg) 0;
+    background-color: var(--color-secondary);
+}
+
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+nav {
+    background-color: var(--color-secondary);
+    padding: var(--space-sm);
+    border-bottom: 2px solid var(--color-accent);
+}
+
+main {
+    padding: var(--space-md);
+    min-height: 5vh;
+}
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    padding: var(--space-lg);
+    margin-top: var(--space-md);
+}
+
+a:link { color: var(--color-secondary); text-decoration: none; }
+a:visited { color: var(--color-secondary); }
+a:hover { color: var(--color-accent); text-decoration: underline; }
+a:active { color: red; }
+
+.card, img, button {
+    border-radius: 8px;
+}
+
+.featured-content {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: var(--space-md);
+    background: white;
+}
+
+/* Task 3: Navigation with Flexbox */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-primary);
+    padding: var(--space-sm) var(--space-md);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+
+/* Nav Link Transitions [cite: 256, 269] */
+nav a {
+    color: white;
+    padding: var(--space-sm);
+    transition: color 0.2s, background-color 0.2s;
+
+nav a:hover {
+    color: var(--color-accent);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Current Page Indicator */
+nav a.active {
+    border-bottom: 2px solid var(--color-accent);
+}
+
+/* Task 3: Header Flex Row */
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: var(--space-lg);
+    background-color: var(--color-secondary);
+}
+
+.header-text {
+    flex: 1;
+}
+
+.header-image {
+    flex: 0 0 200px;
+    text-align: right;
+}
+
+/* Task 4: Responsive Card Grid */
+.page-cards {
+    display: grid; /* [cite: 292] */
+    /* auto-fit makes items stretch to fill the row; minmax ensures cards don't get too small [cite: 281, 288] */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: var(--space-md); /* [cite: 283] */
+    align-items: stretch; /* Ensures cards in the same row match visually [cite: 286] */
+}
+
+.card {
+    background-color: white;
+    padding: var(--space-md);
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s; /* Prepare for the lift effect [cite: 287] */
+}
+
+/* Hover Effect: "Lift" the card [cite: 287] */
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Requirement: Make one element span full width  */
+.featured-card {
+    grid-column: span 2; 
+    background-color: var(--color-surface);
+    padding: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+/* Task 4: Two-Column Sidebar Layout */
+.container-sidebar {
+    display: grid;
+    /* Main area takes 1 fraction of space, sidebar is fixed at 280px  */
+    grid-template-columns: 1fr 280px; 
+    gap: var(--space-lg); /* [cite: 283] */
+}
+
+aside {
+    background-color: var(--color-surface);
+    padding: var(--space-md);
+    border-left: 3px solid var(--color-primary);
+}
