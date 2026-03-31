@@ -1,3 +1,10 @@
+/* ============================================
+ BREAKPOINTS
+ mobile-first base: 320px and up (default)
+ tablet: @media (min-width: 600px)
+ desktop: @media (min-width: 1024px)
+ ============================================ */
+
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap');
 
 :root {
@@ -157,11 +164,10 @@ header {
 
 /* Task 4: Responsive Card Grid */
 .page-cards {
-    display: grid; /* [cite: 292] */
-    /* auto-fit makes items stretch to fill the row; minmax ensures cards don't get too small [cite: 281, 288] */
+    display: grid; 
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
-    gap: var(--space-md); /* [cite: 283] */
-    align-items: stretch; /* Ensures cards in the same row match visually [cite: 286] */
+    gap: var(--space-md); 
+    align-items: stretch; 
 }
 
 .card {
@@ -170,15 +176,11 @@ header {
     border: 1px solid var(--color-accent);
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: transform 0.2s; /* Prepare for the lift effect [cite: 287] */
+    transition: transform 0.2s; /* Prepare for the lift effect */
 }
-
-/* Hover Effect: "Lift" the card [cite: 287] */
 .card:hover {
     transform: translateY(-4px);
 }
-
-/* Requirement: Make one element span full width  */
 .featured-card {
     grid-column: span 2; 
     background-color: var(--color-surface);
@@ -189,13 +191,116 @@ header {
 /* Task 4: Two-Column Sidebar Layout */
 .container-sidebar {
     display: grid;
-    /* Main area takes 1 fraction of space, sidebar is fixed at 280px  */
     grid-template-columns: 1fr 280px; 
-    gap: var(--space-lg); /* [cite: 283] */
+    gap: var(--space-lg); 
 }
 
 aside {
-    background-color: var(--color-surface);
+    background-color: var(--color-primary);
     padding: var(--space-md);
     border-left: 3px solid var(--color-primary);
 }
+
+/* Responsive Images (Task 5 Requirement) */
+img {
+    max-width: 100%;
+    height: auto; 
+    display: block;
+}
+
+/* Mobile Layouts: Force everything to 1 column */
+.page-cards, .container-sidebar {
+    grid-template-columns: 1fr;
+}
+
+header {
+    flex-direction: column; 
+    text-align: center;
+}
+
+nav {
+    flex-direction: column;
+}
+
+@media (min-width: 600px) {
+    header {
+        flex-direction: row; 
+        text-align: left;
+    }
+
+    .page-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    nav {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .container-sidebar {
+        grid-template-columns: 1fr 280px; 
+    }
+}
+
+/* Task 6: Form Elements Styling */
+input, textarea, select {
+    width: 100%;
+    padding: var(--space-sm);
+    margin-bottom: var(--space-md);
+    border: 2px solid var(--color-muted);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    background-color: white;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Requirement: Visible :focus state using box-shadow  */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+/* Requirement: Style Submit Button with Hover/Active transitions  */
+button[type="submit"] {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--space-md) var(--space-lg);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-secondary);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+/* Task 6: Pseudo-elements and nth-child Polish */
+
+tbody tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+section h2::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 1.2em;
+    background-color: var(--color-accent);
+    margin-right: var(--space-sm);
+    vertical-align: middle;
+}
+
+nav ul li:first-child a { border-top: none; }
+nav ul li:last-child a { border-bottom: none; }
