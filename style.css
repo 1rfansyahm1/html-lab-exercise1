@@ -35,10 +35,6 @@ body {
 	background-color: var(--color-surface);
 }
 
-*, *::before, *::after {
-	box-sizing: inherit;
-}
-
 h1 { 
     font-family: var(--font-heading); 
     font-size: 3.2rem;
@@ -97,15 +93,16 @@ a:visited { color: var(--color-secondary); }
 a:hover { color: var(--color-accent); text-decoration: underline; }
 a:active { color: red; }
 
-.card, img, button {
-    border-radius: 8px;
-}
-
 .featured-content {
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     padding: var(--space-md);
     background: white;
 }
+
+.card, img, button {
+    border-radius: 8px;
+}
+
 
 /* Task 3: Navigation with Flexbox */
 nav {
@@ -126,12 +123,13 @@ nav ul {
     padding: 0;
     flex-wrap: wrap;
     gap: var(--space-md);
-
+}
 /* Nav Link Transitions [cite: 256, 269] */
 nav a {
     color: white;
     padding: var(--space-sm);
     transition: color 0.2s, background-color 0.2s;
+}
 
 nav a:hover {
     color: var(--color-accent);
@@ -150,7 +148,7 @@ header {
     justify-content: space-around;
     align-items: center;
     padding: var(--space-lg);
-    background-color: var(--color-secondary);
+    background-color: var(--color-primary);
 }
 
 .header-text {
@@ -176,7 +174,7 @@ header {
     margin: 0 auto; 
 }
 
-.card {
+.cards {
     background-color: white;
     padding: 20px;
     border: 1px solid var(--color-accent);
@@ -184,7 +182,7 @@ header {
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     transition: transform 0.2s; /* Prepare for the lift effect */
 }
-.card:hover {
+.cards:hover {
     transform: translateY(-4px);
 }
 .featured-card {
@@ -207,7 +205,6 @@ aside {
     border-left: 3px solid var(--color-primary);
 }
 
-/* Responsive Images (Task 5 Requirement) */
 img {
     max-width: 100%;
     height: auto; 
@@ -266,14 +263,12 @@ input, textarea, select {
     transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* Requirement: Visible :focus state using box-shadow  */
 input:focus, textarea:focus, select:focus {
     outline: none;
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px var(--color-accent);
 }
 
-/* Requirement: Style Submit Button with Hover/Active transitions  */
 button[type="submit"] {
     background-color: var(--color-primary);
     color: white;
@@ -294,8 +289,6 @@ button[type="submit"]:active {
 
 /* Task 6: Pseudo-elements and nth-child Polish */
 
-/* Modern Table Styling for Task 6 */
-
 /* Task 6: Table Styling and Alternating Row Colors */
 table {
     width: 100%;
@@ -314,13 +307,10 @@ thead th {
     color: white;
 }
 
-/* Requirement: Alternating row colours for the academic results table */
 tbody tr:nth-child(even) {
     background-color: rgba(189, 132, 139, 0.15); /* Uses a light version of your --color-secondary */
 }
 
-/* Optional: Highlight the row when hovering for better readability */
-tbody tr:hover {
     background-color: var(--color-accent);
     transition: background-color 0.2s ease;
 }
