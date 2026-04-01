@@ -10,7 +10,7 @@
 :root {
  --color-primary: #4C3729;
  --color-secondary: #BD848B;
- --color-secondary-2: #BD9A84;
+ --color-secondary-2: #9FAB73;
  --color-accent: #e8d5b7;
  --color-text: #1a1a1a;
  --color-muted: #666666;
@@ -163,19 +163,25 @@ header {
 }
 
 /* Task 4: Responsive Card Grid */
+.section {
+    text-allign: center;
+    padding: 40px 20px;
+}
+
 .page-cards {
     display: grid; 
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
-    gap: var(--space-md); 
-    align-items: stretch; 
+    gap: 20px; 
+    max-width: 1000px;
+    margin: 0 auto; 
 }
 
 .card {
     background-color: white;
-    padding: var(--space-md);
+    padding: 20px;
     border: 1px solid var(--color-accent);
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     transition: transform 0.2s; /* Prepare for the lift effect */
 }
 .card:hover {
@@ -298,13 +304,13 @@ table {
 }
 
 th, td {
-    border: 1px solid var(--color-primary); /* Uses your primary color for borders */
+    border: 1px solid var(--color-secondary); /* Uses your primary color for borders */
     padding: 1.2rem;
     text-align: left;
 }
 
 thead th {
-    background-color: var(--color-primary);
+    background-color: var(--color-secondary-2);
     color: white;
 }
 
