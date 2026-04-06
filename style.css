@@ -23,16 +23,16 @@
 }
 
 html {
-	font-size: 62.5%;
+    font-size: 62.5%;
 }
 
 body {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-	font-family: var(--font-body);
-	color: var(--color-text);
-	background-color: var(--color-surface);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-surface);
 }
 
 h1 { 
@@ -43,11 +43,15 @@ h1 {
     margin-bottom: var(--space-md);
 }
 
-h2 { font-size: 2.4rem; color: var(--color-secondary); }
+h2 { 
+    font-family: var(--font-body);
+    font-size: 2.4rem; 
+    color: var(--color-primary); 
+}
 h3 { font-size: 2.0rem; }
 h4 { font-size: 1.8rem; }
 
-p, li, address { 
+p, li, address, dt, dd { 
     font-size: 1.6rem;
     line-height: 1.6; 
     margin-bottom: var(--space-md); 
@@ -124,7 +128,14 @@ nav ul {
     flex-wrap: wrap;
     gap: var(--space-md);
 }
-/* Nav Link Transitions [cite: 256, 269] */
+
+.nav-logo {
+    color: var(--color-accent); 
+    font-family: var(--font-heading);
+    font-weight: bold;
+    font-size: 2.4rem; 
+}
+
 nav a {
     color: white;
     padding: var(--space-sm);
@@ -193,16 +204,28 @@ header {
 }
 
 /* Task 4: Two-Column Sidebar Layout */
-.container-sidebar {
+.container {
     display: grid;
-    grid-template-columns: 1fr 280px; 
-    gap: var(--space-lg); 
+    grid-template-columns: 1fr 280px;
+    gap: var(--space-sm);  
+}
+
+.sidebar {
+    height: 100vh;
+    position: fixed;
+    top: 100;
+    width: 250px;
+}
+
+.content {
+    margin-left: 300px;
+    flex-grow: 1;
 }
 
 aside {
     background-color: var(--color-primary);
     padding: var(--space-md);
-    border-left: 3px solid var(--color-primary);
+    border-left: 3px solid var(--color-surface);
 }
 
 img {
@@ -252,11 +275,10 @@ nav {
 
 /* Task 6: Form Elements Styling */
 input, textarea, select {
-    width: 100%;
     padding: var(--space-sm);
     margin-bottom: var(--space-md);
     border: 2px solid var(--color-muted);
-    border-radius: 4px;
+    border-radius: 2px;
     font-family: var(--font-body);
     font-size: 1.6rem;
     background-color: white;
@@ -274,7 +296,7 @@ button[type="submit"] {
     color: white;
     padding: var(--space-md) var(--space-lg);
     border: none;
-    border-radius: 8px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.1s;
 }
@@ -291,7 +313,7 @@ button[type="submit"]:active {
 
 /* Task 6: Table Styling and Alternating Row Colors */
 table {
-    width: 100%;
+    width: 70%;
     border-collapse: collapse; /* Essential: Merges double borders into one clean line */
     margin: var(--space-md) 0;
 }
@@ -304,13 +326,14 @@ th, td {
 
 thead th {
     background-color: var(--color-secondary-2);
-    color: white;
+    color: black;
 }
 
 tbody tr:nth-child(even) {
     background-color: rgba(189, 132, 139, 0.15); /* Uses a light version of your --color-secondary */
 }
 
+tbody tr:hover{
     background-color: var(--color-accent);
     transition: background-color 0.2s ease;
 }
