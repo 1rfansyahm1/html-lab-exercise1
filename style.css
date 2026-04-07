@@ -51,7 +51,7 @@ h2 {
 h3 { font-size: 2.0rem; }
 h4 { font-size: 1.8rem; }
 
-p, li, address, dt, dd { 
+p, li, address, dt, dd, figcaption{ 
     font-size: 1.6rem;
     line-height: 1.6; 
     margin-bottom: var(--space-md); 
@@ -206,20 +206,20 @@ header {
 /* Task 4: Two-Column Sidebar Layout */
 .container {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 280px 1fr;
     gap: var(--space-sm);  
 }
 
 .sidebar {
-    height: 100vh;
-    position: fixed;
-    top: 100;
-    width: 250px;
+    height: calc(100vh - 3rem);
+    position: sticky;
+    align-self: start;
+    top: 3rem;
 }
 
 .content {
-    margin-left: 300px;
-    flex-grow: 1;
+    min-height: 100vh;
+    background: var(--color-secondary-2);
 }
 
 aside {
@@ -230,8 +230,8 @@ aside {
 
 img {
     max-width: 100%;
-    height: auto; 
-    display: block;
+    height: auto;
+    display: block; 
 }
 
 /* Mobile Layouts: Force everything to 1 column */
