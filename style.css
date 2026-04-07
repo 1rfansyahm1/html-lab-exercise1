@@ -92,6 +92,10 @@ footer {
     margin-top: var(--space-md);
 }
 
+form {
+    background-color: var(--color-secondary-2);
+}
+
 a:link { color: var(--color-secondary); text-decoration: none; }
 a:visited { color: var(--color-secondary); }
 a:hover { color: var(--color-accent); text-decoration: underline; }
@@ -155,9 +159,9 @@ nav a.active {
 /* Task 3: Header Flex Row */
 header {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: space-around;
-    align-items: center;
+    align-items: left;
     padding: var(--space-lg);
     background-color: var(--color-primary);
 }
@@ -233,18 +237,26 @@ img {
     height: auto;
     display: block; 
 }
+/*Mobile Layout*/
+.page-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20fx;
+}
 
-/* Mobile Layouts: Force everything to 1 column */
-.page-cards, .container-sidebar {
+.container {
     grid-template-columns: 1fr;
 }
 
-header {
-    flex-direction: column; 
-    text-align: center;
+.sidebar {
+    height: auto; 
+    position: relative;
+    top: 0;
 }
 
+
 nav {
+    display: flex;
     flex-direction: column;
 }
 
@@ -268,8 +280,16 @@ nav {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .container-sidebar {
-        grid-template-columns: 1fr 280px; 
+    .container {
+        grid-template-columns: 280px 1fr;
+        display: grid;
+    }
+
+    .sidebar {
+        height: calc(100vh - 3rem);
+        position: sticky;
+        align-self: start;
+        top: 3rem;
     }
 }
 
@@ -314,12 +334,12 @@ button[type="submit"]:active {
 /* Task 6: Table Styling and Alternating Row Colors */
 table {
     width: 70%;
-    border-collapse: collapse; /* Essential: Merges double borders into one clean line */
+    border-collapse: collapse;
     margin: var(--space-md) 0;
 }
 
 th, td {
-    border: 1px solid var(--color-secondary); /* Uses your primary color for borders */
+    border: 1px solid var(--color-secondary);
     padding: 1.2rem;
     text-align: left;
 }
@@ -330,7 +350,7 @@ thead th {
 }
 
 tbody tr:nth-child(even) {
-    background-color: rgba(189, 132, 139, 0.15); /* Uses a light version of your --color-secondary */
+    background-color: rgba(189, 132, 139, 0.15);
 }
 
 tbody tr:hover{
@@ -341,7 +361,7 @@ tbody tr:hover{
 /* Styling for the Total row in the tfoot */
 tfoot tr {
     font-weight: bold;
-    background-color: #f9f9f9;
+    background-color: var(--color-secondary);
 }
 
 section h2::before {
